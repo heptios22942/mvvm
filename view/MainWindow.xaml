@@ -1,0 +1,30 @@
+﻿<Window x:Class="mvvm.view.MainWindow"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:local="clr-namespace:mvvm"
+        mc:Ignorable="d"
+        
+        Title="сборка пк" Height="900" Width="1080" Icon="pack://application:,,,/assets/devices.ico" >
+    <Window.DataContext>
+        <local:AppViewModel/>
+    </Window.DataContext>
+
+        <DockPanel >
+        <Grid DockPanel.Dock="Top" Height="50" Background="#051f45">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <RadioButton Style="{StaticResource  MaterialDesignTabRadioButton}" Content="Заказать сборку" Foreground="White" FontSize="30" Grid.Column="0" Height="40"/>
+            <RadioButton Style="{StaticResource MaterialDesignTabRadioButton}" Content="Заказать сборку" Foreground="White" FontSize="30" Grid.Column="1" Height="43"/>
+        </Grid>
+        <Grid DockPanel.Dock="Bottom">
+            <ContentPresenter Content="{Binding CurrentView }" IsEnabled="False"/>
+        </Grid>
+    </DockPanel>
+</Window>
